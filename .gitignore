@@ -1,0 +1,19 @@
+# .gitignore
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+ENV/
+.env/
+.venv/
+
+# Tygron credentials
+session_info.json
+tygron_credentials.py
+
+# VSCode
+.vscode/
