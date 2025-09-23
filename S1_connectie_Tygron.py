@@ -116,7 +116,7 @@ if __name__ == "__main__":
 	if login_key:
 		projects = get_projects(login_key, DOMAIN_NAME)
 		if projects:
-			print("\nKies het nummer van het project dat je wilt openen als SINGLE user sessie:")
+			print("\nKies het nummer svan het project dat je wilt openen als SINGLE user sessie:")
 			try:
 				keuze = int(input("Voer nummer in: "))
 				if 1 <= keuze <= len(projects):
