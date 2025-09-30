@@ -1,0 +1,3 @@
+[submodule "tygronsdk"]
+	path = tygronsdk
+	url = https://github.com/Tygron/python-tygronsdk.git
