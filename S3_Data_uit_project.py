@@ -1,40 +1,33 @@
-# get_tygron_data.py
+import os
+from S2_connectie_project import load_session_info, get_overlays, download_geotiff_simple, get_timeframe_count
+from S4_plots_maken import plot_geotiff
 
-from S2_connectie_project import load_session_info, get_areas, get_overlays
-
-def layers(session_id, api_token):
-    overlays = get_overlays(session_id, api_token)
-    if not overlays:
-        print("Geen overlays gevonden.")
-        return
-    print("\n--- Overlays (layers) ---")
-    for idx, ov in enumerate(overlays):
-        print(f"{idx+1}: ID: {ov['id']}, Naam: {ov['name']}, Type: {ov.get('overlayType','')}")
-    keuze = input("\nSelecteer een layer nummer: ")
-    try:
-        keuze_idx = int(keuze) - 1
-        if 0 <= keuze_idx < len(overlays):
-            gekozen = overlays[keuze_idx]
-            print("\nGekozen layer details:")
-            for k, v in gekozen.items():
-                print(f"{k}: {v}")
-        else:
-            print("Ongeldige keuze.")
-    except ValueError:
-        print("Ongeldige invoer.")
-
-def main():
-    SESSION_ID, API_TOKEN = load_session_info()
-    if not SESSION_ID or not API_TOKEN:
-        print("Geen geldige sessie gevonden. Draai eerst tygronscript.py!")
-        return
-    print("--- Gebieden (areas) ---")
-    areas = get_areas(SESSION_ID, API_TOKEN)
-    if areas:
-        print(f"Aantal gebieden: {len(areas)}")
-        for area in areas:
-            print(f"ID: {area['id']}, Naam: {area['name']}")
-    layers(SESSION_ID, API_TOKEN)
-
+# print alle lagen 
 if __name__ == "__main__":
-    main()
+	SESSION_ID, API_TOKEN = load_session_info()
+	overlays = get_overlays(SESSION_ID, API_TOKEN)
+	print("--- Overzicht van alle lagen ---")
+	if overlays:
+		for ov in overlays:
+			print(f"ID: {ov['id']}, Naam: {ov['name']}, Type: {ov.get('overlayType','')}")
+	else:
+		print("Geen overlays gevonden.")
+	
+# lagen selecteren:
+
+laag_id = 42  # Vervang door het gewenste laag ID
+
+
+tf_count = get_timeframe_count(laag_id, API_TOKEN)
+print(f"Aantal timeframes voor laag {laag_id}: {tf_count}")
+
+
+
+# laag downloaden
+download_dir = "downloads"
+os.makedirs(download_dir, exist_ok=True)
+bestandsnaam = os.path.join(download_dir, f"laag_{laag_id}.tif")
+#download_geotiff_simple(laag_id, API_TOKEN, bestandsnaam, timeframe=0)
+
+# laag plotten 
+#plot_geotiff(bestandsnaam, output_png=os.path.join(download_dir, f"laag_{laag_id}_plot.png"))
